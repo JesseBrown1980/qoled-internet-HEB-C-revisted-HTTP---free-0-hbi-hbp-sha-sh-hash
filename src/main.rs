@@ -24,6 +24,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     if let Some(command) = args.get(1).map(String::as_str) {
         match command {
+            "--z2ent-receipt" => {
+                print!("{}", hebc::z2ent::receipt());
+                return Ok(());
+            }
             "--law-index" => {
                 print!("{}", hebc::law_reader::index());
                 return Ok(());

@@ -1,0 +1,66 @@
+name: HTTP-0 Z2 pixel/tag entanglement
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/z2ent.rs'
+      - 'src/lib.rs'
+      - 'src/server.rs'
+      - 'src/main.rs'
+      - 'tests/z2ent_http.rs'
+      - 'docs/Z2-ENTANGLEMENT-*'
+      - 'docs/HTTP0-Z2-PIXEL-TAG-ENTANGLEMENT.md'
+      - '.github/workflows/z2ent.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/z2ent.rs'
+      - 'src/lib.rs'
+      - 'src/server.rs'
+      - 'src/main.rs'
+      - 'tests/z2ent_http.rs'
+      - 'docs/Z2-ENTANGLEMENT-*'
+      - 'docs/HTTP0-Z2-PIXEL-TAG-ENTANGLEMENT.md'
+      - '.github/workflows/z2ent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  z2ent:
+    name: Exact Z2 pixel/tag/bond entanglement on Rust 1.81
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prediction frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=d5fbcdc18b7b51b96efe57eaaabe05e85e7782a5
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/Z2-ENTANGLEMENT-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:src/z2ent.rs" 2>/dev/null; then echo 'module present at prediction freeze' >&2; exit 1; fi
+      - name: Install pinned Rust 1.81
+        run: rustup toolchain install 1.81.0 --profile minimal --component rustfmt --component clippy
+      - name: Format, Clippy, unit and HTTP tests
+        run: |
+          set -euo pipefail
+          cargo +1.81.0 fmt --all -- --check
+          cargo +1.81.0 clippy --offline --locked --all-targets -- -D warnings
+          cargo +1.81.0 test --offline --locked --lib z2ent
+          cargo +1.81.0 test --offline --locked --test z2ent_http
+      - name: Deterministic receipt equals the committed receipt
+        run: |
+          set -euo pipefail
+          cargo +1.81.0 build --release --offline --locked
+          ./target/release/hebc-portal --z2ent-receipt > first.hbp
+          ./target/release/hebc-portal --z2ent-receipt > replay.hbp
+          cmp first.hbp replay.hbp
+          cmp docs/Z2-ENTANGLEMENT-RECEIPT.hbp first.hbp
+          grep -Fq 'S_topo_bits=-1' first.hbp
+          grep -Fq 'S_topo_confined=0|S_topo_pixels=0' first.hbp
+          grep -Fq 'continuum_mass_gap=OPEN|float_used=0|json=0' first.hbp
+          ! grep -nE '\bf(32|64)\b' src/z2ent.rs
+          sha256sum first.hbp

@@ -152,6 +152,7 @@ pub fn generate_plain_html_dashboard(
         &middot; <a style="color: var(--acc);" href="/bridge/43m/contract">3^16 Clay/Taylor bridge</a>
         &middot; <a style="color: var(--acc);" href="/bridge/43m/catalog">3^16 shared evidence catalog</a>
         &middot; <a style="color: var(--acc);" href="/ym/43m/contract">Yang–Mills certificate index</a>
+        &middot; <a style="color: var(--acc);" href="/ent/z2">Z2 pixel/tag entanglement</a>
       </div>
       <p style="font-size: 11px; color: var(--muted); margin-top: 8px;">Pinned pointers and integer 3D shape templates; not remote repository execution, GGUF inference, or demonstrated FTL transfer.</p>
     </div>
@@ -262,6 +263,12 @@ pub fn handle_client(
                 },
             };
             write_plain(&mut stream, status, &body)?;
+        }
+        "/ent/z2" => {
+            write_plain(&mut stream, "200 OK", &crate::z2ent::receipt())?;
+        }
+        "/ent/z2/contract" => {
+            write_plain(&mut stream, "200 OK", &crate::z2ent::contract())?;
         }
         "/ym/43m" | "/ym/43m/contract" => {
             write_plain(&mut stream, "200 OK", &crate::ym43::contract())?;
