@@ -1,0 +1,12 @@
+LATTICE|L=8|links=128|star_generators=63|z_generators=65|pure=1|json=0
+STATE|name=deconfined|pure=1|gauss_law=1|zero_flux=1|json=0
+STATE|name=confined|pure=1|gauss_law=1|zero_flux=0|json=0
+STATE|name=pixels|pure=1|gauss_law=0|zero_flux=1|json=0
+KP_DISK|R=3|sizes=19,17,16|S_deconfined=10,9,9,15,14,15,15|cut_stars=11,10,10,16,15,16,16|S=cut_stars-1=1|S_topo_bits=-1|json=0
+KP_CONTROLS|R=3|S_topo_confined=0|S_topo_pixels=0|S_confined_disk=0|json=0
+KP_DISK|R=2|sizes=9,8,7|S_deconfined=6,7,5,11,10,9,11|cut_stars=7,8,6,12,11,10,12|S=cut_stars-1=1|S_topo_bits=-1|json=0
+KP_CONTROLS|R=2|S_topo_confined=0|S_topo_pixels=0|S_confined_disk=0|json=0
+LOCALITY|disk_loop_content=0|row_strip_loop_content=1|meaning=global_sector_readable_only_from_a_region_that_wraps_the_torus|json=0
+BRUTE_FORCE|L=2|orbit=8|regions_agree=255|verdict=MEASURED_PASS|json=0
+BRUTE_FORCE|L=3|orbit=256|regions_agree=11|verdict=MEASURED_PASS|json=0
+BOUNDARY|gauge_group=Z2_toy|limits=zero_and_infinite_electric_coupling|intermediate_coupling=NOT_TESTED|SU2_Yang_Mills=NOT_TESTED|continuum_mass_gap=OPEN|float_used=0|json=0
