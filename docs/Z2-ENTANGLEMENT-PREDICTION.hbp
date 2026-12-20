@@ -1,0 +1,11 @@
+PREDICTION|id=Z2-PIXEL-TAG-ENTANGLEMENT-V1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-20|json=0
+PREDICTION|model=Z2_lattice_gauge_on_LxL_torus|pixels=link_values|tags=plaquette_flux_B_p_and_star_Gauss_A_v|bonds=Gauss_law|json=0
+PREDICTION|L=8|links=128|independent_star_generators=63|independent_Z_generators=65|pure_state_rank=128|json=0
+PREDICTION|deconfined_toric_code|gauss_law=1|flux=1|S_bits=cut_stars-1_for_every_region_tested|json=0
+PREDICTION|KP_disk_R=3|sizes=19,17,16|S=10,9,9,15,14,15,15|S_topo_bits=-1|json=0
+PREDICTION|KP_disk_R=2|sizes=9,8,7|S=6,7,5,11,10,9,11|S_topo_bits=-1|json=0
+PREDICTION|confined_electric_vacuum|gauss_law=1|S_bits=0_every_region|S_topo_bits=0|json=0
+PREDICTION|pixel_product_state_all_zero|gauss_law=0|S_bits=0|S_topo_bits=0|json=0
+PREDICTION|local_indistinguishability|disk_loop_involved=0|row_strip_loop_involved=1|json=0
+PREDICTION|brute_force_state_vector|L=2_orbit=8_all_255_regions_agree|L=3_orbit=256_agree|schmidt_spectrum_flat=1|json=0
+SCOPE|Z2_toy_gauge_group|two_limits_only_g=0_and_g=infinity|intermediate_coupling=NOT_TESTED|SU2_Yang_Mills=NOT_TESTED|continuum_mass_gap=OPEN|json=0
